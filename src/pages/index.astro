@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import SkinBar from '../components/SkinBar.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { getSite, getServices, getSkins } from '../lib/content';
+
+const site = await getSite();
+const services = await getServices();
+const { skins, defaultSkin } = await getSkins();
+---
+<Base
+  title={`${site.name}: палітурна майстерня у Львові`}
+  description="Ремонт і реставрація книжок, палітурка дипломних і курсових, переплетення церковних книг, прошивання архівних документів. Львів."
+  defaultSkin={defaultSkin}
+  switcher={site.showSkinSwitcher}
+>
+  {site.showSkinSwitcher && <SkinBar skins={skins} />}
+  <Header site={site} />
+  <main id="main">
+    <Hero skins={skins} />
+    <Services services={services} />
+    <Process />
+    <Contact site={site} services={services} />
+  </main>
+  <Footer site={site} />
+</Base>

@@ -1,0 +1,40 @@
+---
+import type { Skin } from '../data/skins';
+interface Props { skins: Skin[] }
+const { skins } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">Палітурні роботи · Львів</p>
+      {skins.map((s, i) => (
+        <div data-for={s.id}>
+          <h1 id={i === 0 ? 'hero-h' : undefined} class="hero__title">{s.headline}</h1>
+          <p class="hero__lead">{s.lead}</p>
+        </div>
+      ))}
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#kontakty">Обговорити замовлення <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="#poslugy">Наші послуги</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      {skins.map((s, i) => (
+        <figure data-for={s.id} class="art">
+          <div class="art__frame">
+            <img src={`${base}${s.illustration}`} alt={s.illustrationAlt} width="760" height="640" loading={i === 0 ? 'eager' : 'lazy'} />
+          </div>
+          <span class="art__stamp" aria-hidden="true">З любов’ю<br />до книжок</span>
+          <figcaption class="art__caption"><span>{s.caption}</span><span>Львів · UA</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <ul class="wrap ribbon" aria-label="Коротко про послуги">
+    <li>Ремонт книжок</li><li aria-hidden="true" class="ribbon__star">✳</li>
+    <li>Палітурки</li><li aria-hidden="true" class="ribbon__star">✳</li>
+    <li>Реставрація</li><li aria-hidden="true" class="ribbon__star">✳</li>
+    <li>Документи</li>
+  </ul>
+</section>

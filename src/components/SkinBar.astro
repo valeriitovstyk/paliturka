@@ -1,0 +1,27 @@
+---
+import type { Skin } from '../data/skins';
+interface Props { skins: Skin[] }
+const { skins } = Astro.props;
+---
+<!-- The skin switcher for visitors (src/data/site.ts → showSkinSwitcher). The choice is kept in the browser. -->
+<div class="skinbar" role="region" aria-label="Варіанти дизайну">
+  <p class="skinbar__title">Вигляд сайту</p>
+  <div class="skinbar__list" role="group" aria-label="Оберіть варіант">
+    {skins.map((s) => (
+      <button type="button" class="skinbar__btn" data-skin-btn={s.id} aria-pressed="false"><span class="skinbar__long">{s.name}</span><span class="skinbar__short">{s.short}</span></button>
+    ))}
+  </div>
+  {skins.map((s) => <p class="skinbar__mood" data-for={s.id}>{s.mood}</p>)}
+</div>
+<script>
+  const root = document.documentElement;
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]');
+  const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skinBtn === root.dataset.skin)));
+  btns.forEach((b) => b.addEventListener('click', () => {
+    root.dataset.skin = b.dataset.skinBtn!;
+    try { localStorage.setItem('skin', root.dataset.skin); } catch {}
+    const u = new URL(location.href); u.searchParams.set('skin', root.dataset.skin); history.replaceState(null, '', u);
+    sync();
+  }));
+  sync();
+</script>

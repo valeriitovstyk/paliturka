@@ -1,0 +1,53 @@
+---
+import '@fontsource/noto-sans/cyrillic-400.css';
+import '@fontsource/noto-sans/latin-400.css';
+import '@fontsource/noto-sans/cyrillic-600.css';
+import '@fontsource/noto-sans/latin-600.css';
+import '@fontsource/noto-serif/cyrillic-400.css';
+import '@fontsource/noto-serif/latin-400.css';
+import '@fontsource/noto-serif/cyrillic-400-italic.css';
+import '@fontsource/noto-serif/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/cyrillic-500.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/cyrillic-500-italic.css';
+import '@fontsource/playfair-display/cyrillic-500.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/playfair-display/cyrillic-400-italic.css';
+import '../styles/base.css';
+import '../styles/skins.css';
+import type { SkinId } from '../data/skins';
+
+interface Props { title: string; description: string; defaultSkin: SkinId; switcher: boolean }
+const { title, description, defaultSkin, switcher } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="uk" data-skin={defaultSkin}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={`${base}share.jpg`}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
+<meta name="theme-color" content="#f4ead8">
+<!-- <link rel="canonical" href="https://[домен майстерні]/"> -->
+{switcher && (
+  <script is:inline>
+    // the chosen skin before the first paint: ?skin=… wins, then the last choice in this browser
+    (function () {
+      var ok = ['tram', 'morning', 'gazette'], s = null;
+      try { s = new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin'); } catch (e) {}
+      if (s && ok.indexOf(s) > -1) document.documentElement.dataset.skin = s;
+    })();
+  </script>
+)}
+</head>
+<body>
+<slot />
+</body>
+</html>

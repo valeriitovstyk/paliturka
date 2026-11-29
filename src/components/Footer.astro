@@ -1,0 +1,18 @@
+---
+import type { SiteInfo } from '../data/site';
+interface Props { site: SiteInfo }
+const { site } = Astro.props;
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__name">{site.name}</p>
+      <p class="footer__sub">Палітурна майстерня у Львові</p>
+    </div>
+    <p class="footer__contact">
+      {site.street ?? 'Вулицю додамо'}{site.district ? `, ${site.district}` : ''}, {site.city}<br />
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <p class="footer__note">Зроблено у Львові, без поспіху.<br />© 2026 {site.name}</p>
+  </div>
+</footer>

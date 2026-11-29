@@ -1,0 +1,27 @@
+---
+import type { Service } from '../data/services';
+interface Props { services: Service[] }
+const { services } = Astro.props;
+---
+<section class="section" id="poslugy" aria-labelledby="poslugy-h">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">01 / Що робимо</p>
+        <h2 id="poslugy-h">Палітурні роботи</h2>
+      </div>
+      <p class="section__aside">Для книжок з історією, важливих справ і нових починань. Обговоримо саме те, що вам потрібно.</p>
+    </div>
+    <ol class="catalog">
+      {services.map((s, i) => (
+        <li class="card" id={s.id}>
+          <p class="card__num">{String(i + 1).padStart(2, '0')}</p>
+          <p class="card__for">{s.forWhom}</p>
+          <h3 class="card__title">{s.title}</h3>
+          <p class="card__text">{s.text}</p>
+          <p class="card__price" data-assumed={s.assumed ? '' : undefined}>{s.price}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

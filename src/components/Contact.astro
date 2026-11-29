@@ -1,0 +1,54 @@
+---
+import type { SiteInfo } from '../data/site';
+import type { Service } from '../data/services';
+import { mapLink } from '../lib/content';
+interface Props { site: SiteInfo; services: Service[] }
+const { site, services } = Astro.props;
+const map = mapLink(site);
+---
+<section class="section" id="kontakty" aria-labelledby="kontakty-h">
+  <div class="wrap contact">
+    <div class="contact__info">
+      <p class="eyebrow">03 / Контакти</p>
+      <h2 id="kontakty-h">Заходьте на розмову</h2>
+      <p class="contact__lead">Принесіть книжку чи документи, і ми разом подумаємо, як їх зберегти. Або напишіть, відповімо протягом дня.</p>
+      <dl class="contact__list">
+        <div><dt>Адреса</dt><dd>
+          {site.street ? site.street : <span class="todo" title="Додайте вулицю в src/data/site.ts">вулицю додамо</span>}{site.district ? `, ${site.district}` : ''}, {site.city}
+          {map && <><br /><a href={map.href}>{map.label}</a></>}
+        </dd></div>
+        <div><dt>Години</dt><dd data-assumed={site.hoursAssumed ? '' : undefined}>
+          {site.hours.map((h) => <span class="hours__row"><span>{h.days}</span><span>{h.time}</span></span>)}
+        </dd></div>
+        <div><dt>Зв’язок</dt><dd>
+          {site.phone && <><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><br /></>}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </dd></div>
+      </dl>
+    </div>
+    <form class="form" action={`mailto:${site.email}`} method="post" enctype="text/plain" data-endpoint={site.orderEndpoint} novalidate>
+      <p class="form__title">Обговорити замовлення</p>
+      <div class="field"><label for="f-name">Ваше ім’я</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+        <p class="field__error" id="f-name-err" hidden>Напишіть, як до вас звертатися.</p></div>
+      <div class="field"><label for="f-contact">Телефон або пошта</label>
+        <input id="f-contact" name="contact" type="text" autocomplete="email" required aria-describedby="f-contact-err">
+        <p class="field__error" id="f-contact-err" hidden>Залиште телефон або пошту, щоб ми могли відповісти.</p></div>
+      <div class="field"><label for="f-service">Що потрібно</label>
+        <select id="f-service" name="service">
+          {services.map((s) => <option value={s.id}>{s.title}</option>)}
+          <option value="inshe">Інше</option>
+        </select></div>
+      <div class="field"><label for="f-msg">Розкажіть про книжку чи документи</label>
+        <textarea id="f-msg" name="message" rows="4"></textarea></div>
+      <button class="btn btn--primary" type="submit">Надіслати <span aria-hidden="true">↗</span></button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script>
+  // Зараз: data-endpoint = сервіс форм (Formspree тощо) або порожньо → поштова програма (mailto).
+  // Потім: власний POST /api/orders, той самий FormData.
+  import { attachOrderForm } from '../lib/order-form';
+  document.querySelectorAll<HTMLFormElement>('form.form').forEach(attachOrderForm);
+</script>
