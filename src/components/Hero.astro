@@ -13,12 +13,14 @@ const split = (text: string, em?: string) => {
   return [text.slice(0, i), em, text.slice(i + em.length)];
 };
 // the painted shelf «Що ми робимо» (pictures from the client's mockups), one per painted skin
+// an item shows only when the skin has its picture (docs/ASSETS.md)
 const shelf = [
-  { href: '#remont', title: 'Ремонт книжок', img: 'remont' },
-  { href: '#restavratsiia', title: 'Реставрація', img: 'restavratsiia' },
   { href: '#dyplomni', title: 'Палітурка дипломів', img: 'dyplomy' },
+  { href: '#tserkovni', title: 'Церковні книги', img: 'tserkovni' },
   { href: '#arkhiv', title: 'Документи', img: 'dokumenty' },
-];
+  { href: '#papky', title: 'Папки для підшивки', img: 'papky' },
+] as const;
+const shelfFor = (folder: string) => shelf.map((x) => ({ ...x, src: asset(`illustrations/${folder}/${x.img}.webp`) })).filter((x) => x.src);
 const art = skins.map((s) => {
   const src = asset(s.illustration);
   const small = asset(s.illustration.replace(/\.webp$/, '-640.webp'));
@@ -64,22 +66,25 @@ const art = skins.map((s) => {
       })}
     </div>
   </div>
-  {skins.filter((s) => s.pictures).map((s) => (
+  {skins.filter((s) => s.pictures).map((s) => {
+    const items = shelfFor(s.pictures!.folder);
+    return (
     <div class="shelf" data-for={s.id}>
       <div class="wrap">
         <h2 class="shelf__title"><span>Що ми робимо</span></h2>
-        <ul class="shelf__list">
-          {shelf.map((x, k) => (
-            <li data-reveal><a href={x.href}><img src={`${base}illustrations/${s.pictures!.folder}/${x.img}.webp`} alt={s.pictures!.alts[k]} width="330" height="193" loading="lazy" decoding="async" /><span>{x.title}</span></a></li>
+        <ul class="shelf__list" style={`--n: ${items.length}`}>
+          {items.map((x) => (
+            <li data-reveal><a href={x.href}><img src={x.src} alt={s.pictures!.alts[x.img] ?? ''} width="330" height="193" loading="lazy" decoding="async" /><span>{x.title}</span></a></li>
           ))}
         </ul>
       </div>
     </div>
-  ))}
+    );
+  })}
   <ul class="wrap ribbon" aria-label="Коротко про послуги">
-    <li>Ремонт книжок</li><li aria-hidden="true" class="ribbon__star">✳</li>
+    <li>Дипломи</li><li aria-hidden="true" class="ribbon__star">✳</li>
     <li>Палітурки</li><li aria-hidden="true" class="ribbon__star">✳</li>
-    <li>Реставрація</li><li aria-hidden="true" class="ribbon__star">✳</li>
-    <li>Документи</li>
+    <li>Документи</li><li aria-hidden="true" class="ribbon__star">✳</li>
+    <li>Папки</li>
   </ul>
 </section>

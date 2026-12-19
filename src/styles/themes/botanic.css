@@ -159,7 +159,7 @@ html.reveal[data-skin="botanic"] .shelf__list li:nth-child(2) { transition-delay
 @media (max-width: 1279px) { html[data-skin="botanic"] .hero__grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); } html[data-skin="botanic"] .hero__title { margin-right: -8vw; } }
 @media (max-width: 1023px) {
   html[data-skin="botanic"] .header__nav { gap: 22px; font-size: 20px; }
-  html[data-skin="botanic"] .shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  html[data-skin="botanic"] .shelf__list { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); row-gap: 28px; }
   html[data-skin="botanic"] .contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 899px) {
@@ -201,3 +201,4 @@ html[data-skin="botanic"] .logo { min-height: 44px; }
 html[data-skin="botanic"] .header__nav a { padding-block: 12px; }
 html[data-skin="botanic"] .header__nav a { min-height: 44px; display: inline-flex; align-items: center; }
 html[data-skin="botanic"] .hero { overflow-x: clip; }
+html[data-skin="botanic"] .shelf__list { margin-inline: 0; }

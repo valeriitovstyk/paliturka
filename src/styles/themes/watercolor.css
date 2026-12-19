@@ -174,7 +174,7 @@ html.reveal[data-skin="watercolor"] .steps__path path:first-child { stroke-dasho
 }
 @media (max-width: 1023px) {
   html[data-skin="watercolor"] .header__nav { gap: 22px; }
-  html[data-skin="watercolor"] .shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  html[data-skin="watercolor"] .shelf__list { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); row-gap: 28px; }
   html[data-skin="watercolor"] .contact { grid-template-columns: minmax(0, 1fr); }
   html[data-skin="watercolor"] .contact__info { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); }
 }

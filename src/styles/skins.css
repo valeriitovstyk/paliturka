@@ -122,7 +122,7 @@ html[data-skin="evening"] .hero__art img { object-position: 30% 50%; }
 .shelf { background: var(--bg); color: var(--ink); padding-block: clamp(40px, 5vw, 56px) clamp(48px, 6vw, 72px); }
 .shelf__title { display: flex; align-items: center; gap: 32px; justify-content: center; font-size: clamp(32px, 4vw, 48px); text-align: center; margin-bottom: 36px; }
 .shelf__title::before, .shelf__title::after { content: ""; height: 1px; background: var(--head-ink); flex: 0 1 200px; opacity: .8; }
-.shelf__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.shelf__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; max-width: calc(var(--n, 4) * 360px); margin-inline: auto; }
 .shelf__list a { display: grid; justify-items: center; gap: 14px; text-decoration: none; text-align: center; font: 400 clamp(19px, 1.9vw, 26px)/1.2 var(--font-head); color: var(--head-ink); }
 .shelf__list img { width: 100%; height: auto; aspect-ratio: 330 / 193; object-fit: contain; mix-blend-mode: multiply; transition: transform .25s ease; }
 .shelf__list a:hover img { transform: translateY(-4px) rotate(-1deg); }
@@ -134,7 +134,7 @@ html[data-skin="evening"] .hero__art img { object-position: 30% 50%; }
     & .logo__name { font-size: 32px; }
     & .logo__img { height: 42px; }
   }
-  .shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .shelf__list { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); row-gap: 36px; }
 }
 @media (max-width: 899px) {
   html[data-skin="evening"] {
