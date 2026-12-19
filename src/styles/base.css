@@ -16,7 +16,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* show only the active skin's variant */
 [data-for] { display: none; }
-html[data-skin="evening"] [data-for="evening"], html[data-skin="tram"] [data-for="tram"], html[data-skin="morning"] [data-for="morning"], html[data-skin="gazette"] [data-for="gazette"] { display: revert; }
+html[data-skin="evening"] [data-for="evening"], html[data-skin="watercolor"] [data-for="watercolor"], html[data-skin="botanic"] [data-for="botanic"], html[data-skin="tram"] [data-for="tram"], html[data-skin="morning"] [data-for="morning"], html[data-skin="gazette"] [data-for="gazette"] { display: revert; }
 
 .skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: var(--bg); padding: 8px 14px; z-index: 10; }
 .skip:focus { top: 8px; }
@@ -47,7 +47,7 @@ h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
 .skinbar__short { display: none; }
 .skinbar__mood { margin-left: auto; white-space: nowrap; opacity: .75; }
 @media (max-width: 1023px) { .skinbar__mood { display: none !important; } .skinbar { padding: 10px 20px; gap: 12px; } }
-@media (max-width: 639px) { .skinbar__title { display: none; } .skinbar__btn .skinbar__long { display: none; } .skinbar__short { display: inline; } .skinbar__list { width: 100%; } .skinbar__btn { flex: 1; } }
+@media (max-width: 639px) { .skinbar__title { display: none; } .skinbar__btn .skinbar__long { display: none; } .skinbar__short { display: inline; } .skinbar__list { width: 100%; flex-wrap: wrap; } .skinbar__btn { flex: 1 1 28%; } }
 
 /* header */
 .header__bar { display: flex; align-items: center; gap: 32px; padding-block: 26px; border-bottom: 1px solid var(--line); }

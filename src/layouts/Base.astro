@@ -40,7 +40,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <script is:inline>
     // the chosen skin before the first paint: ?skin=… wins, then the last choice in this browser
     (function () {
-      var ok = ['evening', 'tram', 'morning', 'gazette'], s = null;
+      var ok = ['evening', 'watercolor', 'botanic', 'tram', 'morning', 'gazette'], s = null;
       try { s = new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin'); } catch (e) {}
       if (s && ok.indexOf(s) > -1) document.documentElement.dataset.skin = s;
     })();

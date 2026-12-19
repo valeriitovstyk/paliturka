@@ -20,7 +20,7 @@ const { skins, defaultSkin } = await getSkins();
   switcher={site.showSkinSwitcher}
 >
   {site.showSkinSwitcher && <SkinBar skins={skins} />}
-  <Header site={site} />
+  <Header site={site} skins={skins} />
   <main id="main">
     <Hero skins={skins} />
     <Services services={services} />
