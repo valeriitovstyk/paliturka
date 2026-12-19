@@ -16,8 +16,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* show only the active skin's variant */
 [data-for] { display: none; }
-html[data-skin="tram"] [data-for="tram"], html[data-skin="morning"] [data-for="morning"], html[data-skin="gazette"] [data-for="gazette"] { display: revert; }
-html[data-skin] .hero__text > [data-for], html[data-skin] .hero__art > [data-for] { }
+html[data-skin="evening"] [data-for="evening"], html[data-skin="tram"] [data-for="tram"], html[data-skin="morning"] [data-for="morning"], html[data-skin="gazette"] [data-for="gazette"] { display: revert; }
 
 .skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: var(--bg); padding: 8px 14px; z-index: 10; }
 .skip:focus { top: 8px; }

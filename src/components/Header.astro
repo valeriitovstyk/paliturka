@@ -2,12 +2,14 @@
 import type { SiteInfo } from '../data/site';
 interface Props { site: SiteInfo }
 const { site } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <header class="header">
   <div class="wrap header__bar">
     <a class="skip" href="#main">До змісту</a>
     <p class="header__place">{site.city} · Україна</p>
     <a class="logo" href="#top" aria-label={`${site.name}, на початок`}>
+      <img class="logo__img" data-for="evening" src={`${base}illustrations/evening/logo.webp`} alt="" width="134" height="68" />
       <svg class="logo__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3-2.5-7.5-3-11-2v17c3.5-1 8-.5 11 2 3-2.5 7.5-3 11-2V7c-3.5-1-8-.5-11 2Zm0 0v17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       <span class="logo__text"><span class="logo__name">{site.name}</span><span class="logo__sub">Львівська майстерня</span></span>
     </a>

@@ -34,13 +34,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <meta property="og:image" content={`${base}share.jpg`}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
-<meta name="theme-color" content="#f4ead8">
+<meta name="theme-color" content="#0b2a30">
 <!-- <link rel="canonical" href="https://[домен майстерні]/"> -->
 {switcher && (
   <script is:inline>
     // the chosen skin before the first paint: ?skin=… wins, then the last choice in this browser
     (function () {
-      var ok = ['tram', 'morning', 'gazette'], s = null;
+      var ok = ['evening', 'tram', 'morning', 'gazette'], s = null;
       try { s = new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin'); } catch (e) {}
       if (s && ok.indexOf(s) > -1) document.documentElement.dataset.skin = s;
     })();

@@ -1,8 +1,8 @@
 /**
- * Три скіни з брифу «Палітурня — варіанти 01, 04, 05». Кожен має свої тексти першого екрана
+ * Скіни: «Вечірня вітрина» (головний, з макета клієнта) і три з брифу «Палітурня — варіанти 01, 04, 05». Кожен має свої тексти першого екрана
  * та ілюстрацію; кольори й шрифти — у src/styles/skins.css під [data-skin="…"].
  */
-export type SkinId = 'tram' | 'morning' | 'gazette';
+export type SkinId = 'evening' | 'tram' | 'morning' | 'gazette';
 
 export interface Skin {
   id: SkinId;
@@ -15,9 +15,22 @@ export interface Skin {
   caption: string;
   illustration: string;
   illustrationAlt: string;
+  /** Слово із заголовка, яке пишемо курсивом. */
+  em?: string;
+  /** Напис на головній кнопці, якщо інший, ніж типовий. */
+  cta?: string;
 }
 
 export const skins: Skin[] = [
+  {
+    id: 'evening', number: '06', name: 'Вечірня вітрина', short: 'Вечір', mood: 'Мальована вітрина майстерні',
+    headline: 'Книжки, які хочеться зберегти.', em: 'зберегти',
+    lead: 'Ремонтуємо старі книжки, реставруємо сімейні видання, оправляємо дипломи, церковні книги й документи.',
+    caption: 'Вітрина майстерні ввечері.',
+    cta: 'Показати книжку',
+    illustration: 'illustrations/evening/hero.webp',
+    illustrationAlt: 'Освітлена вітрина палітурні ввечері: старий палітурний прес, полиці з книжками у шкіряних оправах, вивіска «Палітурня», мокра бруківка',
+  },
   {
     id: 'tram', number: '01', name: 'За рогом, у Львові', short: 'Місто', mood: 'Ілюстрована міська історія',
     headline: 'Де книжки отримують нове життя.',
@@ -44,4 +57,4 @@ export const skins: Skin[] = [
   },
 ];
 
-export const defaultSkin: SkinId = 'tram';
+export const defaultSkin: SkinId = 'evening';
