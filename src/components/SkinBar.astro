@@ -3,23 +3,53 @@ import type { Skin } from '../data/skins';
 interface Props { skins: Skin[] }
 const { skins } = Astro.props;
 ---
-<!-- The skin switcher for visitors (src/data/site.ts → showSkinSwitcher). The choice is kept in the browser. -->
-<div class="skinbar" role="region" aria-label="Варіанти дизайну">
-  <p class="skinbar__title">Вигляд сайту</p>
-  <div class="skinbar__list" role="group" aria-label="Оберіть варіант">
-    {skins.map((s) => (
-      <button type="button" class="skinbar__btn" data-skin-btn={s.id} aria-pressed="false"><span class="skinbar__long">{s.name}</span><span class="skinbar__short">{s.short}</span></button>
-    ))}
+<!-- The skin switcher for visitors (src/data/site.ts → showSkinSwitcher). A small service button in the corner:
+     it opens a list of designs, and can be tucked away to a dot for a clean look at a design. Choices are kept in the browser. -->
+<div class="skinbar" data-state="closed">
+  <button type="button" class="skinbar__toggle" aria-expanded="false" aria-controls="skinbar-panel">
+    <span class="skinbar__dot" aria-hidden="true"></span><span class="skinbar__label">Вигляд сайту</span>
+  </button>
+  <div class="skinbar__panel" id="skinbar-panel" role="region" aria-label="Вигляд сайту" hidden>
+    <p class="skinbar__title">Вигляд сайту</p>
+    <ul class="skinbar__list">
+      {skins.map((s) => (
+        <li><button type="button" class="skinbar__btn" data-skin-btn={s.id} aria-pressed="false"><span class="skinbar__name">{s.name}</span><span class="skinbar__mood">{s.mood}</span></button></li>
+      ))}
+    </ul>
+    <div class="skinbar__foot">
+      <button type="button" class="skinbar__hide">Сховати перемикач</button>
+      <button type="button" class="skinbar__close">Закрити</button>
+    </div>
   </div>
-  {skins.map((s) => <p class="skinbar__mood" data-for={s.id}>{s.mood}</p>)}
 </div>
 <script>
   const root = document.documentElement;
-  const btns = document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]');
+  const bar = document.querySelector<HTMLElement>('.skinbar')!;
+  const toggle = bar.querySelector<HTMLButtonElement>('.skinbar__toggle')!;
+  const panel = bar.querySelector<HTMLElement>('.skinbar__panel')!;
+  const btns = bar.querySelectorAll<HTMLButtonElement>('[data-skin-btn]');
+  const store = (k: string, v: string | null) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
   const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skinBtn === root.dataset.skin)));
+  const setState = (state: 'closed' | 'open' | 'tucked') => {
+    bar.dataset.state = state;
+    panel.hidden = state !== 'open';
+    toggle.setAttribute('aria-expanded', String(state === 'open'));
+    toggle.setAttribute('aria-label', state === 'tucked' ? 'Показати перемикач вигляду сайту' : 'Вигляд сайту');
+  };
+  try { if (localStorage.getItem('skinbar') === 'tucked') setState('tucked'); } catch {}
+  toggle.addEventListener('click', () => {
+    if (bar.dataset.state === 'open') return setState('closed');
+    if (bar.dataset.state === 'tucked') store('skinbar', null);
+    setState('open');
+    (bar.querySelector<HTMLButtonElement>('[aria-pressed="true"]') ?? btns[0])?.focus();
+  });
+  bar.querySelector('.skinbar__close')!.addEventListener('click', () => { setState('closed'); toggle.focus(); });
+  bar.querySelector('.skinbar__hide')!.addEventListener('click', () => { store('skinbar', 'tucked'); setState('tucked'); toggle.focus(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.dataset.state === 'open') { setState('closed'); toggle.focus(); } });
+  document.addEventListener('click', (e) => { if (bar.dataset.state === 'open' && !bar.contains(e.target as Node)) setState('closed'); });
   btns.forEach((b) => b.addEventListener('click', () => {
     root.dataset.skin = b.dataset.skinBtn!;
-    try { localStorage.setItem('skin', root.dataset.skin); } catch {}
+    store('skin', root.dataset.skin);
     const u = new URL(location.href); u.searchParams.set('skin', root.dataset.skin); history.replaceState(null, '', u);
     sync();
   }));

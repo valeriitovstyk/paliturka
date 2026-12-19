@@ -1,0 +1,228 @@
+/* ==========================================================================
+   07 «Акварельний Львів» — skin=watercolor
+   An author's Lviv sketchbook: watercolour paper, thin ink lines, hand notes.
+   Everything is scoped to html[data-skin="watercolor"]; nothing here touches other themes.
+   ========================================================================== */
+html[data-skin="watercolor"] {
+  --background: #FCFAF7; --paper: #F7F4EE; --surface-w: #FFFEFB;
+  --heading: #211F1C; --text: #403C36; --wc-muted: #716B62;
+  --wc-accent: #C63B20; --wc-accent-hover: #A22B15;
+  --watercolor-blue: #ABC7D9; --ochre: #D5A36C; --olive: #858A58; --wc-line: #C9C1B5;
+
+  /* the shared base tokens */
+  --bg: var(--background); --surface: var(--paper); --card-bg: var(--surface-w);
+  --ink: var(--text); --head-ink: var(--heading); --muted: var(--wc-muted);
+  --accent: var(--wc-accent); --accent-hover: var(--wc-accent-hover); --accent-ink: #fff;
+  --line: var(--wc-line); --line-strong: #a89f92;
+  --font-head: "Cormorant Garamond", Georgia, serif; --font-head-italic: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif; --font-ui: "Lora", Georgia, serif; --font-hand: "Caveat", "Segoe Print", cursive;
+  --head-weight: 500; --head-tracking: -0.02em;
+  --btn-radius: 2px; --card-radius: 0; --input-radius: 0; --art-radius: 0;
+  --footer-bg: var(--paper); --footer-ink: var(--heading);
+  --gut: clamp(20px, 5vw, 86px);
+
+  /* hand-drawn ink strokes, used as backgrounds */
+  --ink-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C22 3 38 6.4 60 4.6S98 2.4 120 4.8 160 6.2 199 3.6' fill='none' stroke='%23211F1C' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --red-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 3.6 52 7.4 82 5.2S140 2.6 198 5.8' fill='none' stroke='%23C63B20' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-skin="watercolor"] body { background: var(--background) var(--paper-grain); color: var(--text); font: 400 17.5px/1.7 var(--font-body); }
+html[data-skin="watercolor"] .wrap { width: min(100% - 2 * var(--gut), 1440px); }
+html[data-skin="watercolor"] :focus-visible { outline: 2px solid var(--wc-accent); outline-offset: 3px; }
+html[data-skin="watercolor"] .skip { background: var(--heading); color: var(--background); }
+html[data-skin="watercolor"] .eyebrow__default { display: none; }
+html[data-skin="watercolor"] h2 { font: 500 clamp(38px, 4vw, 64px)/1.08 var(--font-head); letter-spacing: -0.02em; }
+html[data-skin="watercolor"] h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.01em; }
+html[data-skin="watercolor"] .note { display: block; font: 400 clamp(22px, 1.9vw, 28px)/1.1 var(--font-hand); color: var(--wc-accent); transform: rotate(-3deg); }
+
+/* ---------- header: light, ink, no band ---------- */
+html[data-skin="watercolor"] .header__bar { border: 0; padding-block: 18px 6px; min-height: 84px; gap: clamp(20px, 3vw, 48px); }
+html[data-skin="watercolor"] .logo { gap: 14px; }
+html[data-skin="watercolor"] .logo__icon, html[data-skin="watercolor"] .logo__sub { display: none; }
+html[data-skin="watercolor"] .logo__img { height: clamp(36px, 3.4vw, 50px); width: auto; mix-blend-mode: multiply; }
+html[data-skin="watercolor"] .logo__name { font: 600 clamp(32px, 3.2vw, 48px)/1 var(--font-head); letter-spacing: -0.02em; color: var(--heading); }
+html[data-skin="watercolor"] .header__nav { margin-left: auto; margin-right: 0; gap: clamp(20px, 2.6vw, 44px); font: 400 clamp(17px, 1.3vw, 19px)/1 var(--font-body); }
+html[data-skin="watercolor"] .header__nav a { position: relative; background: none; padding-block: 12px; color: var(--heading); }
+html[data-skin="watercolor"] .header__nav a::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: 4px; height: 7px; background: var(--ink-wave) 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.6, .1, .2, 1); }
+html[data-skin="watercolor"] .header__nav a:hover::after, html[data-skin="watercolor"] .header__nav a:focus-visible::after { clip-path: inset(0 0 0 0); }
+html[data-skin="watercolor"] .header__cta { background: var(--wc-accent); color: #fff; border: 0; border-radius: 2px; font: 400 17px/1 var(--font-body); padding: 0 24px; min-height: 48px; }
+html[data-skin="watercolor"] .header__cta:hover { background: var(--wc-accent-hover); }
+html[data-skin="watercolor"] .header__cta span { display: none; }
+
+/* ---------- hero: 38 / 62, the street dissolves into the paper ---------- */
+html[data-skin="watercolor"] .hero { padding: 0; }
+html[data-skin="watercolor"] .hero__grid { width: 100%; max-width: none; margin: 0; padding-left: max(var(--gut), (100% - 1440px) / 2);
+  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); gap: 0; align-items: center; }
+html[data-skin="watercolor"] .hero__text { position: relative; z-index: 1; padding-block: clamp(24px, 3vw, 48px); }
+html[data-skin="watercolor"] .hero .eyebrow { font: 400 13px/1.5 var(--font-body); letter-spacing: .2em; color: var(--heading); margin-bottom: clamp(18px, 2vw, 28px); }
+html[data-skin="watercolor"] .hero__title { font: 500 clamp(48px, 6.4vw, 100px)/.98 var(--font-head); letter-spacing: -0.035em; color: var(--heading); max-width: none; margin-right: -14vw; }
+html[data-skin="watercolor"] .hero__line { display: block; white-space: nowrap; }
+html[data-skin="watercolor"] .hero__title em { font-style: italic; font-weight: 500; letter-spacing: -0.03em; padding-right: .06em; }
+html[data-skin="watercolor"] .hero__lead { margin-top: clamp(18px, 2vw, 28px); font-size: 17.5px; color: var(--text); max-width: 30ch; }
+html[data-skin="watercolor"] .hero__actions { margin-top: clamp(24px, 2.6vw, 36px); }
+html[data-skin="watercolor"] .hero .btn--primary { border-radius: 2px; padding: 16px 30px; min-height: 0; font: 400 18px/1.2 var(--font-body); background: var(--wc-accent); color: #fff; }
+html[data-skin="watercolor"] .hero .btn--primary:hover { background: var(--wc-accent-hover); }
+html[data-skin="watercolor"] .hero .btn--ghost, html[data-skin="watercolor"] .art__stamp, html[data-skin="watercolor"] .art__caption, html[data-skin="watercolor"] .ribbon { display: none; }
+html[data-skin="watercolor"] .hero__art { margin-left: -7vw; position: relative; z-index: 0; }
+html[data-skin="watercolor"] .art__frame { aspect-ratio: 1031 / 626; background: transparent; border-radius: 0; overflow: visible; }
+html[data-skin="watercolor"] .art__frame img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+  -webkit-mask: radial-gradient(closest-side, #000 62%, transparent 100%) 58% 52% / 320% 320% no-repeat; mask: radial-gradient(closest-side, #000 62%, transparent 100%) 58% 52% / 320% 320% no-repeat;
+  animation: wc-wash 1.8s cubic-bezier(.3, .6, .2, 1) both; }
+@keyframes wc-wash { from { -webkit-mask-size: 26% 26%; mask-size: 26% 26%; opacity: .2; } to { -webkit-mask-size: 320% 320%; mask-size: 320% 320%; opacity: 1; } }
+
+/* ---------- «Що ми робимо»: four objects, no cards ---------- */
+html[data-skin="watercolor"] .shelf { background: transparent; padding-block: clamp(16px, 2vw, 32px) clamp(56px, 6vw, 96px); }
+html[data-skin="watercolor"] .shelf__title { font: 500 clamp(38px, 4vw, 64px)/1.08 var(--font-head); color: var(--heading); gap: clamp(20px, 3vw, 44px); margin-bottom: clamp(24px, 3vw, 44px); }
+html[data-skin="watercolor"] .shelf__title::before, html[data-skin="watercolor"] .shelf__title::after { height: 8px; flex: 1 1 0; opacity: .85; background: var(--ink-wave) 0 50% / 100% 100% no-repeat; }
+html[data-skin="watercolor"] .shelf__title::after { transform: scaleX(-1); }
+html[data-skin="watercolor"] .shelf__list { gap: clamp(16px, 3vw, 48px); }
+html[data-skin="watercolor"] .shelf__list a { font: 600 clamp(24px, 2vw, 30px)/1.15 var(--font-head); color: var(--heading); gap: 10px; transition: color .3s ease; }
+html[data-skin="watercolor"] .shelf__list img { mix-blend-mode: multiply; transition: transform .45s cubic-bezier(.3, .7, .2, 1);
+  -webkit-mask-image: radial-gradient(ellipse 60% 64% at 50% 52%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 60% 64% at 50% 52%, #000 66%, transparent 100%); }
+html[data-skin="watercolor"] .shelf__list a:hover img, html[data-skin="watercolor"] .shelf__list a:focus-visible img { transform: translateY(-5px) rotate(-1.5deg); }
+html[data-skin="watercolor"] .shelf__list a:hover, html[data-skin="watercolor"] .shelf__list a:focus-visible { color: var(--wc-accent); }
+html[data-skin="watercolor"] .shelf__list a:hover span { text-decoration: none; }
+
+/* ---------- section heads: ink, a hand note for the eyebrow ---------- */
+html[data-skin="watercolor"] .section { padding-block: clamp(64px, 8vw, 120px); }
+html[data-skin="watercolor"] .section__head { border: 0; padding-bottom: 0; margin-bottom: clamp(32px, 4vw, 56px); align-items: end; }
+html[data-skin="watercolor"] .section .eyebrow { font: 400 clamp(22px, 1.9vw, 27px)/1 var(--font-hand); letter-spacing: 0; text-transform: none; color: var(--wc-accent); transform: rotate(-2deg); transform-origin: left; margin-bottom: 10px; }
+html[data-skin="watercolor"] .section__aside { color: var(--wc-muted); font-style: italic; max-width: 36ch; }
+
+/* ---------- «Палітурні роботи»: a sketchbook spread ---------- */
+html[data-skin="watercolor"] #poslugy { background: var(--paper) var(--paper-grain); }
+html[data-skin="watercolor"] #poslugy .wrap { position: relative; }
+html[data-skin="watercolor"] .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 7vw, 120px); row-gap: 0; position: relative; }
+/* the spine of the spread */
+html[data-skin="watercolor"] .catalog::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 40px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(113, 107, 98, .07) 45%, rgba(113, 107, 98, .12) 50%, rgba(113, 107, 98, .07) 55%, transparent); pointer-events: none; }
+html[data-skin="watercolor"] .card { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 18px; align-content: start; padding: 30px 0 34px; background: none; border: 0; border-radius: 0;
+  position: relative; transition: none; }
+html[data-skin="watercolor"] .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--ink-wave) 0 0 / 100% 100% no-repeat; opacity: .55; }
+html[data-skin="watercolor"] .card:nth-child(-n+2)::before { display: none; }
+html[data-skin="watercolor"] .card:hover { transform: none; }
+html[data-skin="watercolor"] .card__num { grid-row: 1 / span 3; font: 500 34px/1 var(--font-hand); color: var(--wc-accent); transform: rotate(-6deg); padding-top: 4px; }
+html[data-skin="watercolor"] .card__body { display: block; grid-column: 2; }
+html[data-skin="watercolor"] .card__for { margin: 0 0 6px; font: italic 400 15px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--wc-muted); }
+html[data-skin="watercolor"] .card__title { font: 600 clamp(26px, 2.2vw, 36px)/1.08 var(--font-head); color: var(--heading); }
+html[data-skin="watercolor"] .card__text { margin-top: 10px; font-size: 16.5px; color: var(--text); max-width: 46ch; }
+html[data-skin="watercolor"] .card__pic { display: block; grid-column: 2; width: min(200px, 60%); height: auto; margin-bottom: 8px; mix-blend-mode: multiply; }
+html[data-skin="watercolor"] .card__price { grid-column: 2; justify-self: start; margin-top: 14px; padding: 0 2px 8px; border: 0; font: italic 500 18px/1.3 var(--font-body); color: var(--wc-accent);
+  background: var(--red-wave) 0 100% / 100% 8px no-repeat; }
+
+/* ---------- «Як працюємо»: three sketches joined by a hand-drawn dashed line ---------- */
+html[data-skin="watercolor"] #yak-pratsiuiemo { background: transparent; }
+html[data-skin="watercolor"] .steps__wrap { position: relative; }
+html[data-skin="watercolor"] .steps__path { display: block; position: absolute; left: 4%; right: 4%; top: 10px; width: 92%; height: 44px; overflow: visible; }
+html[data-skin="watercolor"] .steps__path path:first-child { fill: none; stroke: var(--heading); stroke-width: 1.3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .7; vector-effect: non-scaling-stroke; }
+html[data-skin="watercolor"] .steps__leaves { display: none; }
+html[data-skin="watercolor"] .steps { gap: clamp(28px, 4vw, 64px); position: relative; }
+html[data-skin="watercolor"] .step { position: relative; }
+html[data-skin="watercolor"] .step__num { display: none; }
+html[data-skin="watercolor"] .step__hand { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 18px; font: 500 34px/1 var(--font-hand); color: var(--wc-accent);
+  background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M33 4C16 3 4 15 5 32s13 28 29 27 26-13 25-29C58 14 46 5 30 6' fill='none' stroke='%23211F1C' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+html[data-skin="watercolor"] .step__pic { display: block; width: 100%; max-width: 300px; height: auto; mix-blend-mode: multiply; margin-bottom: 10px; }
+html[data-skin="watercolor"] .step__title { font: 600 clamp(26px, 2.2vw, 34px)/1.1 var(--font-head); color: var(--heading); margin-bottom: 10px; }
+html[data-skin="watercolor"] .step p { color: var(--text); max-width: 34ch; }
+
+/* ---------- contacts: the street on the left, a notebook page on the right ---------- */
+html[data-skin="watercolor"] #kontakty { background: var(--paper) var(--paper-grain); }
+html[data-skin="watercolor"] .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); }
+html[data-skin="watercolor"] .contact__info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); column-gap: clamp(20px, 3vw, 40px); align-content: start; }
+html[data-skin="watercolor"] .contact__info > :not(.contact__art) { grid-column: 1 / -1; }
+html[data-skin="watercolor"] .contact__info > .contact__list { grid-column: 1; }
+html[data-skin="watercolor"] .contact__lead { color: var(--text); font-size: 17px; }
+html[data-skin="watercolor"] .contact__list > div { grid-template-columns: 1fr; gap: 2px; border-top: 0; padding-top: 14px; background: var(--ink-wave) 0 0 / 100% 6px no-repeat; }
+html[data-skin="watercolor"] .contact__list dt { font: 400 22px/1.1 var(--font-hand); letter-spacing: 0; text-transform: none; color: var(--wc-accent); }
+html[data-skin="watercolor"] .contact__list dd a { color: var(--heading); text-decoration-color: var(--wc-accent); }
+html[data-skin="watercolor"] .contact__art { grid-column: 2; grid-row: 4; align-self: start; margin-top: 40px; position: relative; }
+html[data-skin="watercolor"] .contact__art img { width: 100%; height: auto; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 62%, transparent 100%); }
+html[data-skin="watercolor"] .contact__art .note { position: absolute; right: -6px; bottom: -14px; font-size: 24px; }
+html[data-skin="watercolor"] .form { position: relative; gap: 22px; padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px) clamp(28px, 4vw, 48px) clamp(48px, 6vw, 88px); border: 0; border-radius: 0;
+  background: var(--surface-w) repeating-linear-gradient(180deg, transparent 0 35px, rgba(171, 199, 217, .38) 35px 36px); box-shadow: 0 1px 0 var(--wc-line), 0 24px 40px -36px rgba(64, 60, 54, .5); }
+html[data-skin="watercolor"] .form::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(28px, 4vw, 60px); width: 1px; background: rgba(198, 59, 32, .45); }
+html[data-skin="watercolor"] .form__title { font: 600 clamp(30px, 2.6vw, 40px)/1.05 var(--font-head); color: var(--heading); margin-bottom: 0; }
+html[data-skin="watercolor"] .form__note { position: absolute; right: clamp(18px, 3vw, 40px); top: clamp(18px, 2.4vw, 30px); font-size: 24px; }
+html[data-skin="watercolor"] .field { font: 400 15px/1.4 var(--font-body); color: var(--wc-muted); }
+html[data-skin="watercolor"] .field input, html[data-skin="watercolor"] .field select, html[data-skin="watercolor"] .field textarea { background: transparent; border: 0; border-bottom: 1px solid var(--heading); border-radius: 0;
+  padding: 8px 2px; font: 400 17px/1.4 var(--font-body); color: var(--heading); }
+html[data-skin="watercolor"] .field textarea { border: 1px solid var(--wc-line); padding: 10px; }
+html[data-skin="watercolor"] .field input:focus, html[data-skin="watercolor"] .field select:focus, html[data-skin="watercolor"] .field textarea:focus { outline: 0; border-bottom-color: var(--wc-accent); box-shadow: 0 1px 0 var(--wc-accent); }
+html[data-skin="watercolor"] .form .btn { border-radius: 2px; padding: 16px 30px; min-height: 0; font: 400 17px/1.2 var(--font-body); }
+
+/* ---------- footer: paper, an ink line of the roofs ---------- */
+html[data-skin="watercolor"] .footer { position: relative; background: var(--paper) var(--paper-grain); color: var(--heading); padding-block: clamp(90px, 9vw, 130px) 40px; }
+html[data-skin="watercolor"] .footer__skyline { display: block; position: absolute; left: 0; right: 0; top: 0; width: 100%; height: clamp(60px, 7vw, 100px); }
+html[data-skin="watercolor"] .footer__skyline path { fill: none; stroke: var(--heading); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; opacity: .55; vector-effect: non-scaling-stroke; }
+html[data-skin="watercolor"] .footer__name { font: 600 clamp(32px, 3.2vw, 48px)/1 var(--font-head); color: var(--heading); }
+html[data-skin="watercolor"] .footer__sub { font: 400 22px/1.2 var(--font-hand); letter-spacing: 0; text-transform: none; color: var(--wc-accent); opacity: 1; }
+html[data-skin="watercolor"] .footer__contact, html[data-skin="watercolor"] .footer__note { opacity: 1; color: var(--text); }
+html[data-skin="watercolor"] .footer__grid { border-top: 1px solid var(--wc-line); padding-top: 28px; }
+
+/* ---------- reveal on scroll ---------- */
+html.reveal[data-skin="watercolor"] [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s cubic-bezier(.3, .7, .2, 1); }
+html.reveal[data-skin="watercolor"] [data-reveal].is-in { opacity: 1; transform: none; }
+html.reveal[data-skin="watercolor"] .shelf__list li:nth-child(2) { transition-delay: .08s; } html.reveal[data-skin="watercolor"] .shelf__list li:nth-child(3) { transition-delay: .16s; } html.reveal[data-skin="watercolor"] .shelf__list li:nth-child(4) { transition-delay: .24s; }
+html.reveal[data-skin="watercolor"] .steps__path path:first-child { stroke-dashoffset: 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1279px) {
+  html[data-skin="watercolor"] .hero__grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+  html[data-skin="watercolor"] .hero__title { margin-right: -10vw; }
+}
+@media (max-width: 1023px) {
+  html[data-skin="watercolor"] .header__nav { gap: 22px; }
+  html[data-skin="watercolor"] .shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  html[data-skin="watercolor"] .contact { grid-template-columns: minmax(0, 1fr); }
+  html[data-skin="watercolor"] .contact__info { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); }
+}
+@media (max-width: 899px) {
+  html[data-skin="watercolor"] .hero__grid { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  html[data-skin="watercolor"] .hero__text { padding: 20px var(--gut) 0; }
+  html[data-skin="watercolor"] .hero__title { margin-right: 0; }
+  html[data-skin="watercolor"] .hero__art { margin: -8px 0 0; }
+  html[data-skin="watercolor"] .catalog { grid-template-columns: minmax(0, 1fr); }
+  html[data-skin="watercolor"] .catalog::before { display: none; }
+  html[data-skin="watercolor"] .card:nth-child(2)::before { display: block; }
+  html[data-skin="watercolor"] .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  html[data-skin="watercolor"] .steps__path { display: none; }
+  html[data-skin="watercolor"] .step { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; }
+  html[data-skin="watercolor"] .step > :not(.step__hand) { grid-column: 2; }
+  html[data-skin="watercolor"] .step__hand { grid-row: 1 / span 3; margin: 0; }
+}
+@media (max-width: 799px) {
+  html[data-skin="watercolor"] .header__bar { padding-block: 14px 0; min-height: 0; row-gap: 4px; }
+  html[data-skin="watercolor"] .header__nav { margin: 0; justify-content: flex-start; gap: 4px 24px; }
+  html[data-skin="watercolor"] .header__nav a { padding-block: 12px; min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 639px) {
+  html[data-skin="watercolor"] { --gut: 20px; }
+  html[data-skin="watercolor"] body { font-size: 16.5px; }
+  html[data-skin="watercolor"] .hero__line { white-space: normal; }
+  html[data-skin="watercolor"] .hero .btn--primary { width: 100%; justify-content: center; }
+    html[data-skin="watercolor"] .shelf__list { column-gap: 14px; }
+  html[data-skin="watercolor"] .shelf__list a { font-size: 21px; }
+  html[data-skin="watercolor"] .card { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
+  html[data-skin="watercolor"] .contact__info { grid-template-columns: minmax(0, 1fr); }
+  html[data-skin="watercolor"] .contact__art { grid-column: 1; grid-row: auto; max-width: 280px; margin: 28px auto 0; }
+  html[data-skin="watercolor"] .form { padding: 28px 20px 28px 44px; }
+  html[data-skin="watercolor"] .form::before { left: 26px; }
+  html[data-skin="watercolor"] .form__note { position: static; margin-top: -10px; }
+  html[data-skin="watercolor"] .form .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="watercolor"] *, html[data-skin="watercolor"] *::after { animation: none !important; transition: none !important; }
+}
+/* the painting's own edges fade into the paper (left and top/bottom) */
+html[data-skin="watercolor"] .hero__art .art__frame {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 9%, #000 93%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 9%, #000 93%, transparent 100%); mask-composite: intersect; }
+@media (max-width: 899px) {
+  html[data-skin="watercolor"] .hero__art .art__frame { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent 100%); }
+}
+/* comfortable targets */
+html[data-skin="watercolor"] .logo { min-height: 44px; }
+html[data-skin="watercolor"] .header__nav a { padding-block: 12px; }
+html[data-skin="watercolor"] .header__nav a { min-height: 44px; display: inline-flex; align-items: center; }

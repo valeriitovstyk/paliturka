@@ -2,13 +2,17 @@
 import type { SiteInfo } from '../data/site';
 import type { Service } from '../data/services';
 import { mapLink } from '../lib/content';
+import { asset } from '../lib/assets';
+import Emblem from './Emblem.astro';
 interface Props { site: SiteInfo; services: Service[] }
 const { site, services } = Astro.props;
 const map = mapLink(site);
+const street = asset('illustrations/watercolor/street.webp');
+const envelope = asset('illustrations/botanic/envelope.webp');
 ---
 <section class="section" id="kontakty" aria-labelledby="kontakty-h">
   <div class="wrap contact">
-    <div class="contact__info">
+    <div class="contact__info" data-reveal>
       <p class="eyebrow">03 / Контакти</p>
       <h2 id="kontakty-h">Заходьте на розмову</h2>
       <p class="contact__lead">Принесіть книжку чи документи, і ми разом подумаємо, як їх зберегти. Або напишіть, відповімо протягом дня.</p>
@@ -25,9 +29,13 @@ const map = mapLink(site);
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </dd></div>
       </dl>
+      {street && <figure class="contact__art" data-for="watercolor"><img src={street} alt="Акварельна замальовка: львівська вулиця з трамваєм і ратушею" width="327" height="425" loading="lazy" decoding="async" /><figcaption class="note">тут, у старому Львові</figcaption></figure>}
+      {envelope && <figure class="contact__art" data-for="botanic"><img src={envelope} alt="Конверт, перевʼязаний шпагатом, з лавандою і сургучевою печаткою" width="340" height="228" loading="lazy" decoding="async" /></figure>}
+      <div class="contact__art" data-for="aristocrat"><Emblem small /></div>
     </div>
-    <form class="form" action={`mailto:${site.email}`} method="post" enctype="text/plain" data-endpoint={site.orderEndpoint} novalidate>
+    <form class="form" data-reveal action={`mailto:${site.email}`} method="post" enctype="text/plain" data-endpoint={site.orderEndpoint} novalidate>
       <p class="form__title">Обговорити замовлення</p>
+      <p class="note form__note" aria-hidden="true">відповімо протягом дня</p>
       <div class="field"><label for="f-name">Ваше ім’я</label>
         <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
         <p class="field__error" id="f-name-err" hidden>Напишіть, як до вас звертатися.</p></div>

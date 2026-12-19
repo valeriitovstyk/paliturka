@@ -1,13 +1,16 @@
 ---
 import type { Skin } from '../data/skins';
+import { asset } from '../lib/assets';
+import Emblem from './Emblem.astro';
 interface Props { skins: Skin[] }
 const { skins } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-/** Splits the headline so the skin's `em` word can be set in italic. */
-const parts = (s: Skin) => {
-  if (!s.em || !s.headline.includes(s.em)) return [s.headline, '', ''];
-  const i = s.headline.indexOf(s.em);
-  return [s.headline.slice(0, i), s.em, s.headline.slice(i + s.em.length)];
+
+/** Puts the skin's `em` word of a piece of the headline in italic. */
+const split = (text: string, em?: string) => {
+  if (!em || !text.includes(em)) return [text, '', ''];
+  const i = text.indexOf(em);
+  return [text.slice(0, i), em, text.slice(i + em.length)];
 };
 // the painted shelf «Що ми робимо» (pictures from the client's mockups), one per painted skin
 const shelf = [
@@ -16,20 +19,26 @@ const shelf = [
   { href: '#dyplomni', title: 'Палітурка дипломів', img: 'dyplomy' },
   { href: '#arkhiv', title: 'Документи', img: 'dokumenty' },
 ];
+const art = skins.map((s) => {
+  const src = asset(s.illustration);
+  const small = asset(s.illustration.replace(/\.webp$/, '-640.webp'));
+  return { id: s.id, src, srcset: src && small ? `${small} 640w, ${src} ${s.size?.[0] ?? 760}w` : undefined };
+});
 ---
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="wrap hero__grid">
     <div class="hero__text">
       <p class="eyebrow">{skins.filter((s) => s.pictures).map((s) => <span data-for={s.id}>Палітурна майстерня у Львові</span>)}<span class="eyebrow__default">Палітурні роботи · Львів</span></p>
-      {skins.map((s, i) => {
-        const [a, em, b] = parts(s);
-        return (
-          <div data-for={s.id}>
-            <h1 id={i === 0 ? 'hero-h' : undefined} class="hero__title">{a}{em && <em>{em}</em>}{b}</h1>
-            <p class="hero__lead">{s.lead}</p>
-          </div>
-        );
-      })}
+      {skins.map((s, i) => (
+        <div data-for={s.id}>
+          <h1 id={i === 0 ? 'hero-h' : undefined} class="hero__title">
+            {s.lines
+              ? s.lines.map((l) => { const [a, em, b] = split(l, s.em); return <><span class="hero__line">{a}{em && <em>{em}</em>}{b}</span>{' '}</>; })
+              : (() => { const [a, em, b] = split(s.headline, s.em); return <>{a}{em && <em>{em}</em>}{b}</>; })()}
+          </h1>
+          <p class="hero__lead">{s.lead}</p>
+        </div>
+      ))}
       <div class="hero__actions">
         <a class="btn btn--primary" href="#kontakty">
           {skins.map((s) => <span data-for={s.id}>{s.cta ?? 'Обговорити замовлення'}</span>)}
@@ -39,15 +48,20 @@ const shelf = [
       </div>
     </div>
     <div class="hero__art">
-      {skins.map((s, i) => (
-        <figure data-for={s.id} class="art">
-          <div class="art__frame">
-            <img src={`${base}${s.illustration}`} alt={s.illustrationAlt} width={s.size?.[0] ?? 760} height={s.size?.[1] ?? 640} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
-          </div>
-          <span class="art__stamp" aria-hidden="true">З любов’ю<br />до книжок</span>
-          <figcaption class="art__caption"><span>{s.caption}</span><span>Львів · UA</span></figcaption>
-        </figure>
-      ))}
+      {skins.map((s, i) => {
+        const a = art[i];
+        return (
+          <figure data-for={s.id} class="art">
+            <div class="art__frame">
+              {a.src
+                ? <img src={a.src} srcset={a.srcset} sizes="(max-width: 899px) 100vw, 64vw" alt={s.illustrationAlt} width={s.size?.[0] ?? 760} height={s.size?.[1] ?? 640} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+                : <Emblem />}
+            </div>
+            <span class="art__stamp" aria-hidden="true">З любов’ю<br />до книжок</span>
+            <figcaption class="art__caption"><span>{s.caption}</span><span>Львів · UA</span></figcaption>
+          </figure>
+        );
+      })}
     </div>
   </div>
   {skins.filter((s) => s.pictures).map((s) => (
@@ -56,7 +70,7 @@ const shelf = [
         <h2 class="shelf__title"><span>Що ми робимо</span></h2>
         <ul class="shelf__list">
           {shelf.map((x, k) => (
-            <li><a href={x.href}><img src={`${base}illustrations/${s.pictures!.folder}/${x.img}.webp`} alt={s.pictures!.alts[k]} width="330" height="193" loading="lazy" /><span>{x.title}</span></a></li>
+            <li data-reveal><a href={x.href}><img src={`${base}illustrations/${s.pictures!.folder}/${x.img}.webp`} alt={s.pictures!.alts[k]} width="330" height="193" loading="lazy" decoding="async" /><span>{x.title}</span></a></li>
           ))}
         </ul>
       </div>

@@ -1,0 +1,33 @@
+---
+/**
+ * «Книжкова аристократія»: gold tooling with the «П» monogram. It stands in the hero until the
+ * photograph from docs/ASSETS.md (aristocrat/hero.webp) is added, and is reused small in the contacts.
+ */
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+const id = small ? 'em-s' : 'em-l';
+---
+<svg class:list={['emblem', { 'emblem--small': small }]} viewBox="0 0 400 520" role="img" aria-label="Монограма «П» у золотому тисненні">
+  <defs>
+    <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#94682F" /><stop offset=".35" stop-color="#E8C587" /><stop offset=".6" stop-color="#C99A4C" /><stop offset="1" stop-color="#94682F" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke={`url(#${id}-gold)`} stroke-linecap="round">
+    <rect class="emblem__draw" x="14" y="14" width="372" height="492" stroke-width="2" />
+    <rect class="emblem__draw" x="26" y="26" width="348" height="468" stroke-width=".9" />
+    <rect class="emblem__draw" x="44" y="44" width="312" height="432" stroke-width=".9" stroke-dasharray="1 6" />
+    {[[44, 44, 1, 1], [356, 44, -1, 1], [44, 476, 1, -1], [356, 476, -1, -1]].map(([x, y, sx, sy]) => (
+      <g transform={`translate(${x} ${y}) scale(${sx} ${sy})`} stroke-width="1.3">
+        <path d="M6 40 C 6 18 18 6 40 6" /><path d="M14 34 C 16 22 22 16 34 14" />
+        <path d="M40 6 c 8 0 14 4 16 10 c -8 2 -14 -2 -16 -10Z" /><path d="M6 40 c 0 8 4 14 10 16 c 2 -8 -2 -14 -10 -16Z" />
+        <circle cx="22" cy="22" r="2.4" fill={`url(#${id}-gold)`} stroke="none" />
+      </g>
+    ))}
+    <ellipse class="emblem__draw" cx="200" cy="260" rx="102" ry="132" stroke-width="1.6" />
+    <ellipse class="emblem__draw" cx="200" cy="260" rx="92" ry="122" stroke-width=".8" />
+    <path d="M200 112 l7 11 -7 11 -7 -11Z M200 386 l7 11 -7 11 -7 -11Z" fill={`url(#${id}-gold)`} stroke="none" />
+    <path d="M150 340 c 14 10 34 14 50 14 s 36 -4 50 -14 M162 352 c 10 6 24 9 38 9 s 28 -3 38 -9" stroke-width="1.1" />
+  </g>
+  <text x="200" y="300" text-anchor="middle" fill={`url(#${id}-gold)`} font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="150">П</text>
+</svg>

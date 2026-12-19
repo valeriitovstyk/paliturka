@@ -1,7 +1,14 @@
 ---
 import type { Service } from '../data/services';
+import { asset } from '../lib/assets';
 interface Props { services: Service[] }
 const { services } = Astro.props;
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+// «Гербарій»: each service has its own plant (docs/ASSETS.md → botanic/plant-<id>.webp); the name is shown as a botanical caption
+const plants: Record<string, string> = {
+  remont: 'Папороть · Pteridium', restavratsiia: 'Волошка · Centaurea', dyplomni: 'Лаванда · Lavandula',
+  tserkovni: 'Оливкова гілка · Olea', arkhiv: 'Засушений листок · Folium', perepustky: 'Польова трава · Gramineae',
+};
 ---
 <section class="section" id="poslugy" aria-labelledby="poslugy-h">
   <div class="wrap">
@@ -13,15 +20,26 @@ const { services } = Astro.props;
       <p class="section__aside">Для книжок з історією, важливих справ і нових починань. Обговоримо саме те, що вам потрібно.</p>
     </div>
     <ol class="catalog">
-      {services.map((s, i) => (
-        <li class="card" id={s.id}>
-          <p class="card__num">{String(i + 1).padStart(2, '0')}</p>
-          <p class="card__for">{s.forWhom}</p>
-          <h3 class="card__title">{s.title}</h3>
-          <p class="card__text">{s.text}</p>
-          <p class="card__price" data-assumed={s.assumed ? '' : undefined}>{s.price}</p>
-        </li>
-      ))}
+      {services.map((s, i) => {
+        const sketch = asset(`illustrations/watercolor/services/${s.id}.webp`);
+        const plant = asset(`illustrations/botanic/plant-${s.id}.webp`);
+        return (
+          <li class="card" id={s.id} data-reveal>
+            <p class="card__num">{String(i + 1).padStart(2, '0')}</p>
+            <p class="card__roman" aria-hidden="true">{roman[i]}</p>
+            <p class="card__cat" aria-hidden="true">№ {String(i + 1).padStart(2, '0')}</p>
+            {sketch && <img class="card__pic" data-for="watercolor" src={sketch} alt="" width="240" height="180" loading="lazy" decoding="async" />}
+            {plant && <img class="card__pic" data-for="botanic" src={plant} alt="" width="200" height="240" loading="lazy" decoding="async" />}
+            <p class="card__plant" aria-hidden="true">{plants[s.id]}</p>
+            <div class="card__body">
+              <p class="card__for">{s.forWhom}</p>
+              <h3 class="card__title">{s.title}</h3>
+              <p class="card__text">{s.text}</p>
+            </div>
+            <p class="card__price" data-assumed={s.assumed ? '' : undefined}>{s.price}</p>
+          </li>
+        );
+      })}
     </ol>
   </div>
 </section>

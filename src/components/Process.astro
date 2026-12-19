@@ -1,4 +1,23 @@
+---
+import { asset } from '../lib/assets';
+const steps = [
+  { title: 'Розкажіть про завдання', text: 'Напишіть або зайдіть до майстерні: що за книжка чи документи, що з ними сталося і до якого часу потрібно.' },
+  { title: 'Погодимо деталі', text: 'Подивимося, що можна зробити, підберемо матеріали, назвемо ціну й термін. Без сюрпризів.' },
+  { title: 'Виконаємо й віддамо', text: 'Працюємо руками і без поспіху. Коли все готово, напишемо, і ви заберете роботу в майстерні.' },
+];
+const roman = ['I', 'II', 'III'];
+// «Гербарій»: dried plants at the edges of the section
+const edgeL = asset('illustrations/botanic/sprig-poppy.webp');
+const edgeR = asset('illustrations/botanic/sprig-cornflower.webp');
+// optional theme pictures for the three steps (docs/ASSETS.md)
+const pics = steps.map((_, i) => ({
+  watercolor: asset(`illustrations/watercolor/process-${i + 1}.webp`),
+  aristocrat: asset(`illustrations/aristocrat/engraving-${i + 1}.webp`),
+}));
+---
 <section class="section section--alt" id="yak-pratsiuiemo" aria-labelledby="process-h">
+  {edgeL && <img class="edge edge--l" data-for="botanic" src={edgeL} alt="" width="83" height="290" loading="lazy" decoding="async" />}
+  {edgeR && <img class="edge edge--r" data-for="botanic" src={edgeR} alt="" width="178" height="150" loading="lazy" decoding="async" />}
   <div class="wrap">
     <div class="section__head">
       <div>
@@ -7,22 +26,27 @@
       </div>
       <p class="section__aside">Огляд і порада безкоштовні. Поки дивимося на вашу книжку, наллємо кави.</p>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="step__num">I</span>
-        <h3 class="step__title">Розкажіть про завдання</h3>
-        <p>Напишіть або зайдіть до майстерні: що за книжка чи документи, що з ними сталося і до якого часу потрібно.</p>
-      </li>
-      <li class="step">
-        <span class="step__num">II</span>
-        <h3 class="step__title">Погодимо деталі</h3>
-        <p>Подивимося, що можна зробити, підберемо матеріали, назвемо ціну й термін. Без сюрпризів.</p>
-      </li>
-      <li class="step">
-        <span class="step__num">III</span>
-        <h3 class="step__title">Виконаємо й віддамо</h3>
-        <p>Працюємо руками і без поспіху. Коли все готово, напишемо, і ви заберете роботу в майстерні.</p>
-      </li>
-    </ol>
+    <div class="steps__wrap">
+      <!-- the hand-drawn path that joins the steps (watercolor: ink dashes; herbarium: a stem with leaves) -->
+      <svg class="steps__path" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10 34 C 120 14, 210 50, 330 30 S 540 12, 610 32 S 820 52, 900 28 S 1100 18, 1190 32" />
+        <g class="steps__leaves">
+          <path d="M250 36 q 12 -18 28 -16 q -6 16 -28 16Z" /><path d="M520 22 q 14 16 30 12 q -10 -14 -30 -12Z" />
+          <path d="M760 42 q 12 -18 28 -16 q -6 16 -28 16Z" /><path d="M1010 24 q 14 16 30 12 q -10 -14 -30 -12Z" />
+        </g>
+      </svg>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal>
+            {pics[i].watercolor && <img class="step__pic" data-for="watercolor" src={pics[i].watercolor} alt="" width="320" height="220" loading="lazy" decoding="async" />}
+            {pics[i].aristocrat && <img class="step__pic" data-for="aristocrat" src={pics[i].aristocrat} alt="" width="240" height="240" loading="lazy" decoding="async" />}
+            <span class="step__num">{roman[i]}</span>
+            <span class="step__hand" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="step__title">{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>

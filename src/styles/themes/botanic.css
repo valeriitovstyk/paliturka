@@ -1,0 +1,203 @@
+/* ==========================================================================
+   08 «Гербарій» — skin=botanic
+   An old botanical atlas: dried field flowers between the pages, olive bookcloth,
+   natural paper, fine gold tooling. Calm, quiet, tactile.
+   Everything is scoped to html[data-skin="botanic"].
+   ========================================================================== */
+html[data-skin="botanic"] {
+  --background: #FAF7F0; --paper: #F4EEE2; --surface-b: #FFFCF6;
+  --heading: #4B4D26; --text: #494638; --b-muted: #746E5E;
+  --b-accent: #606335; --b-accent-hover: #474B23;
+  --sage: #A5AA85; --lavender: #A38AA5; --lavender-ink: #75597A; --dusty-rose: #D6A194;
+  --gold: #AD8B50; --gold-ink: #866634; --b-line: #D8CEB8;
+
+  --bg: var(--background); --surface: var(--paper); --card-bg: var(--surface-b);
+  --ink: var(--text); --head-ink: var(--heading); --muted: var(--b-muted);
+  --accent: var(--b-accent); --accent-hover: var(--b-accent-hover); --accent-ink: #FAF7F0;
+  --line: var(--b-line); --line-strong: #bfb393;
+  --font-head: "Cormorant Garamond", Georgia, serif; --font-head-italic: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Literata", Georgia, serif; --font-ui: "Literata", Georgia, serif;
+  --head-weight: 500; --head-tracking: -0.015em;
+  --btn-radius: 0; --card-radius: 0; --input-radius: 0; --art-radius: 0;
+  --footer-bg: var(--background); --footer-ink: var(--heading);
+  --gut: clamp(20px, 5vw, 86px);
+  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .46 0 0 0 0 .32 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --leaf-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M0 7H50M70 7H120' stroke='%23AD8B50' stroke-width='.8'/%3E%3Cpath d='M60 2c-4 3-4 7 0 10 4-3 4-7 0-10Z' fill='none' stroke='%23AD8B50' stroke-width='.8'/%3E%3Cpath d='M52 7c3-3 5-3 7 0M68 7c-3-3-5-3-7 0' fill='none' stroke='%23AD8B50' stroke-width='.7'/%3E%3C/svg%3E");
+}
+html[data-skin="botanic"] body { background: var(--background) var(--paper-fibre); color: var(--text); font: 400 17px/1.75 var(--font-body); }
+html[data-skin="botanic"] .wrap { width: min(100% - 2 * var(--gut), 1440px); }
+html[data-skin="botanic"] :focus-visible { outline: 2px solid var(--b-accent); outline-offset: 3px; }
+html[data-skin="botanic"] .skip { background: var(--b-accent); color: var(--background); }
+html[data-skin="botanic"] .eyebrow__default { display: none; }
+html[data-skin="botanic"] h2 { font: 500 clamp(38px, 4vw, 62px)/1.06 var(--font-head); letter-spacing: -0.015em; color: var(--heading); }
+html[data-skin="botanic"] h3 { font-family: var(--font-head); font-weight: 600; }
+
+/* ---------- header: light, olive type, no hard rule ---------- */
+html[data-skin="botanic"] .header { position: relative; z-index: 2; }
+html[data-skin="botanic"] .header__bar { border: 0; padding-block: 18px 4px; gap: clamp(20px, 3vw, 56px); }
+html[data-skin="botanic"] .logo { gap: 12px; }
+html[data-skin="botanic"] .logo__icon, html[data-skin="botanic"] .logo__sub { display: none; }
+html[data-skin="botanic"] .logo__img { height: clamp(42px, 4vw, 60px); width: auto; mix-blend-mode: multiply; }
+html[data-skin="botanic"] .logo__name { font: 600 clamp(32px, 3.2vw, 48px)/1 var(--font-head); color: var(--heading); letter-spacing: -0.01em; }
+html[data-skin="botanic"] .header__nav { margin-inline: auto; gap: clamp(22px, 3vw, 56px); font: 600 clamp(21px, 1.6vw, 23px)/1 var(--font-head); }
+html[data-skin="botanic"] .header__nav a { color: var(--heading); background: none; padding-block: 10px; transition: color .4s ease; }
+html[data-skin="botanic"] .header__nav a:hover, html[data-skin="botanic"] .header__nav a:focus-visible { color: var(--lavender-ink); }
+html[data-skin="botanic"] .header__cta { background: var(--b-accent); color: var(--background); border: 0; border-radius: 0; min-height: 46px; padding: 0 24px; font: 600 20px/1 var(--font-head); }
+html[data-skin="botanic"] .header__cta:hover { background: var(--b-accent-hover); transform: none; }
+html[data-skin="botanic"] .header__cta span { display: none; }
+
+/* ---------- hero: asymmetric, the atlas lies right on the page ---------- */
+html[data-skin="botanic"] .hero { padding: 0; position: relative; }
+html[data-skin="botanic"] .hero__grid { width: 100%; max-width: none; padding-left: max(var(--gut), (100% - 1440px) / 2);
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 0; align-items: center; }
+html[data-skin="botanic"] .hero__text { position: relative; z-index: 1; padding-block: clamp(16px, 2vw, 32px) clamp(24px, 3vw, 48px); }
+html[data-skin="botanic"] .hero .eyebrow { font: 400 13px/1.5 var(--font-body); letter-spacing: .22em; color: var(--heading); margin-bottom: clamp(16px, 2vw, 26px); }
+html[data-skin="botanic"] .hero__title { font: italic 500 clamp(48px, 6.3vw, 98px)/1 var(--font-head); letter-spacing: -0.025em; color: var(--heading); max-width: none; margin-right: -12vw; }
+html[data-skin="botanic"] .hero__line { display: block; white-space: nowrap; }
+html[data-skin="botanic"] .hero__title em { font-style: italic; }
+html[data-skin="botanic"] .hero__lead { margin-top: clamp(18px, 2vw, 26px); font-size: 17px; color: var(--text); max-width: 31ch; }
+html[data-skin="botanic"] .hero__actions { margin-top: clamp(24px, 2.6vw, 36px); }
+html[data-skin="botanic"] .hero .btn--primary { border-radius: 0; min-height: 52px; padding: 0 28px; font: 500 21px/1 var(--font-head); background: var(--b-accent); color: var(--background); box-shadow: none; }
+html[data-skin="botanic"] .hero .btn--primary:hover { background: var(--b-accent-hover); transform: none; }
+html[data-skin="botanic"] .hero .btn--ghost, html[data-skin="botanic"] .art__stamp, html[data-skin="botanic"] .art__caption, html[data-skin="botanic"] .ribbon { display: none; }
+html[data-skin="botanic"] .hero__art { margin-top: clamp(-96px, -6vw, -40px); margin-left: -4vw; }
+html[data-skin="botanic"] .art__frame { aspect-ratio: 1021 / 592; background: transparent; overflow: visible;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(180deg, transparent 0, #000 8%, #000 94%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(180deg, transparent 0, #000 8%, #000 94%, transparent 100%); mask-composite: intersect; }
+html[data-skin="botanic"] .art__frame img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; animation: b-bloom 2.4s cubic-bezier(.25, .6, .2, 1) both; }
+@keyframes b-bloom { from { opacity: 0; transform: scale(1.025); filter: saturate(.6); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---------- «Що ми робимо»: left-aligned, objects in natural scale ---------- */
+html[data-skin="botanic"] .shelf { background: transparent; padding-block: clamp(8px, 2vw, 24px) clamp(56px, 6vw, 96px); }
+html[data-skin="botanic"] .shelf__title { justify-content: flex-start; text-align: left; font: 500 clamp(38px, 4vw, 62px)/1.06 var(--font-head); color: var(--heading); margin-bottom: clamp(20px, 2.6vw, 36px); }
+html[data-skin="botanic"] .shelf__title::before, html[data-skin="botanic"] .shelf__title::after { display: none; }
+html[data-skin="botanic"] .shelf__list { gap: clamp(16px, 3vw, 48px); align-items: end; }
+html[data-skin="botanic"] .shelf__list a { font: 500 clamp(22px, 1.8vw, 27px)/1.15 var(--font-head); color: var(--heading); gap: 12px; transition: color .5s ease; }
+html[data-skin="botanic"] .shelf__list img { mix-blend-mode: multiply; transition: transform .8s cubic-bezier(.25, .6, .2, 1);
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 58%, transparent 100%); }
+html[data-skin="botanic"] .shelf__list a:hover, html[data-skin="botanic"] .shelf__list a:focus-visible { color: var(--lavender-ink); }
+html[data-skin="botanic"] .shelf__list a:hover img { transform: translateY(-3px); }
+html[data-skin="botanic"] .shelf__list a:hover span { text-decoration: none; }
+
+/* ---------- section heads ---------- */
+html[data-skin="botanic"] .section { padding-block: clamp(64px, 8vw, 120px); position: relative; }
+html[data-skin="botanic"] .section__head { border: 0; padding-bottom: 0; margin-bottom: clamp(32px, 4vw, 56px); }
+html[data-skin="botanic"] .section .eyebrow { font: italic 500 20px/1.2 var(--font-head); letter-spacing: .02em; text-transform: none; color: var(--gold-ink); margin-bottom: 8px; }
+html[data-skin="botanic"] .section__aside { color: var(--b-muted); font: italic 500 20px/1.5 var(--font-head); max-width: 34ch; }
+
+/* ---------- «Палітурні роботи»: herbarium album pages ---------- */
+html[data-skin="botanic"] #poslugy { background: var(--paper) var(--paper-fibre); }
+html[data-skin="botanic"] .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 112px); row-gap: 0; }
+html[data-skin="botanic"] .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-content: start;
+  padding: 34px 0 38px; background: none; border: 0; border-top: 1px solid var(--b-line); border-radius: 0; transition: none; }
+html[data-skin="botanic"] .card:hover { transform: none; }
+html[data-skin="botanic"] .card__num, html[data-skin="botanic"] .card__roman { display: none; }
+html[data-skin="botanic"] .card__cat { display: block; grid-column: 1; font: italic 500 21px/1 var(--font-head); color: var(--gold-ink); letter-spacing: .02em; }
+html[data-skin="botanic"] .card__plant { display: block; grid-column: 1; margin-top: 4px; font: italic 500 18px/1.3 var(--font-head); color: var(--b-muted); }
+html[data-skin="botanic"] .card__pic { display: block; grid-column: 2; grid-row: 1 / span 4; width: clamp(90px, 9vw, 140px); height: auto; mix-blend-mode: multiply; align-self: start; transform: rotate(-4deg); }
+html[data-skin="botanic"] .card__body { display: block; grid-column: 1; margin-top: 16px; }
+html[data-skin="botanic"] .card__for { margin: 0 0 6px; font: 400 13px/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--b-muted); }
+html[data-skin="botanic"] .card__title { font: 600 clamp(28px, 2.3vw, 34px)/1.1 var(--font-head); color: var(--heading); }
+html[data-skin="botanic"] .card__text { margin-top: 10px; font-size: 16px; color: var(--text); max-width: 44ch; }
+html[data-skin="botanic"] .card__price { grid-column: 1; margin-top: 14px; padding: 0; border: 0; font: italic 600 22px/1.3 var(--font-head); color: var(--b-accent-hover); }
+
+/* ---------- «Як працюємо»: pages of a botanical diary, joined by a stem ---------- */
+html[data-skin="botanic"] #yak-pratsiuiemo { background: transparent; overflow: hidden; }
+html[data-skin="botanic"] .edge { display: block; position: absolute; mix-blend-mode: multiply; opacity: .5; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
+html[data-skin="botanic"] .edge--l { left: 0; top: 14%; height: 70%; width: auto; max-width: 9vw; object-fit: contain; object-position: left; }
+html[data-skin="botanic"] .edge--r { right: 24px; bottom: 6%; width: clamp(110px, 12vw, 190px); height: auto; transform: rotate(-12deg); }
+html[data-skin="botanic"] .steps__wrap { position: relative; }
+html[data-skin="botanic"] .steps__path { display: block; position: absolute; left: 2%; right: 2%; top: 0; width: 96%; height: 46px; overflow: visible; }
+html[data-skin="botanic"] .steps__path > path { fill: none; stroke: var(--sage); stroke-width: 1.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+html[data-skin="botanic"] .steps__leaves path { fill: rgba(165, 170, 133, .55); stroke: none; }
+html[data-skin="botanic"] .steps { gap: clamp(28px, 4vw, 72px); padding-top: 64px; }
+html[data-skin="botanic"] .step { padding: 4px 0 0; }
+html[data-skin="botanic"] .step__hand { display: none; }
+html[data-skin="botanic"] .step__num { font: italic 500 22px/1 var(--font-head); color: var(--gold-ink); margin-bottom: 12px; }
+html[data-skin="botanic"] .step__num::before { content: "№ "; }
+html[data-skin="botanic"] .step__title { font: 600 clamp(26px, 2.2vw, 32px)/1.1 var(--font-head); color: var(--heading); margin-bottom: 10px; }
+html[data-skin="botanic"] .step p { color: var(--text); max-width: 34ch; }
+
+/* ---------- contacts: an old letter ---------- */
+html[data-skin="botanic"] #kontakty { background: var(--paper) var(--paper-fibre); }
+html[data-skin="botanic"] .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 104px); }
+html[data-skin="botanic"] .contact__lead { color: var(--text); font-size: 16.5px; }
+html[data-skin="botanic"] .contact__list > div { border-top: 1px solid var(--b-line); grid-template-columns: 130px 1fr; }
+html[data-skin="botanic"] .contact__list dt { font: italic 500 19px/1.4 var(--font-head); letter-spacing: .01em; text-transform: none; color: var(--gold-ink); }
+html[data-skin="botanic"] .contact__list dd a { color: var(--heading); text-decoration-color: var(--sage); }
+html[data-skin="botanic"] .contact__art { margin-top: 36px; max-width: 320px; }
+html[data-skin="botanic"] .contact__art img { width: 100%; height: auto; mix-blend-mode: multiply; transform: rotate(-3deg);
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 66%, transparent 100%); }
+html[data-skin="botanic"] .form { position: relative; gap: 20px; padding: clamp(28px, 4vw, 56px); background: var(--surface-b); border: 1px solid var(--b-line); border-radius: 0; }
+html[data-skin="botanic"] .form::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(173, 139, 80, .35); pointer-events: none; }
+html[data-skin="botanic"] .form__title { font: italic 500 clamp(30px, 2.6vw, 40px)/1.05 var(--font-head); color: var(--heading); }
+html[data-skin="botanic"] .form__title::after { content: ""; display: block; width: 120px; height: 14px; margin-top: 12px; background: var(--leaf-rule) 0 50% / contain no-repeat; }
+html[data-skin="botanic"] .field { font: 600 18px/1.3 var(--font-head); color: var(--heading); position: relative; z-index: 1; }
+html[data-skin="botanic"] .field input, html[data-skin="botanic"] .field select, html[data-skin="botanic"] .field textarea { background: var(--background); border: 1px solid #b9b08e; border-radius: 0; font: 400 16px/1.4 var(--font-body); color: var(--text); }
+html[data-skin="botanic"] .field input:focus, html[data-skin="botanic"] .field select:focus, html[data-skin="botanic"] .field textarea:focus { outline: 0; border-color: var(--b-accent); box-shadow: 0 0 0 1px var(--b-accent); }
+html[data-skin="botanic"] .form .btn { position: relative; z-index: 1; border-radius: 0; font: 500 21px/1 var(--font-head); min-height: 52px; padding: 0 28px; }
+html[data-skin="botanic"] .form .btn:hover { transform: none; }
+
+/* ---------- footer: milk paper, a thin sprig ---------- */
+html[data-skin="botanic"] .footer { background: var(--background); color: var(--heading); padding-block: 56px 44px; border-top: 1px solid var(--b-line); }
+html[data-skin="botanic"] .footer__grid { align-items: center; }
+html[data-skin="botanic"] .footer__grid > div:first-child { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; }
+html[data-skin="botanic"] .footer__sprig { grid-row: 1 / span 2; height: 96px; width: auto; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
+html[data-skin="botanic"] .footer__name { font: 600 clamp(32px, 3.2vw, 44px)/1 var(--font-head); color: var(--heading); }
+html[data-skin="botanic"] .footer__sub { font: italic 500 18px/1.3 var(--font-head); letter-spacing: 0; text-transform: none; color: var(--b-muted); opacity: 1; }
+html[data-skin="botanic"] .footer__contact, html[data-skin="botanic"] .footer__note { color: var(--text); opacity: 1; }
+html[data-skin="botanic"] .footer a { text-decoration-color: var(--sage); }
+
+/* ---------- quiet reveal ---------- */
+html.reveal[data-skin="botanic"] [data-reveal] { opacity: 0; transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.25, .6, .2, 1); transform: translateY(8px); }
+html.reveal[data-skin="botanic"] [data-reveal].is-in { opacity: 1; transform: none; }
+html.reveal[data-skin="botanic"] .shelf__list li:nth-child(2) { transition-delay: .12s; } html.reveal[data-skin="botanic"] .shelf__list li:nth-child(3) { transition-delay: .24s; } html.reveal[data-skin="botanic"] .shelf__list li:nth-child(4) { transition-delay: .36s; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1279px) { html[data-skin="botanic"] .hero__grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); } html[data-skin="botanic"] .hero__title { margin-right: -8vw; } }
+@media (max-width: 1023px) {
+  html[data-skin="botanic"] .header__nav { gap: 22px; font-size: 20px; }
+  html[data-skin="botanic"] .shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  html[data-skin="botanic"] .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  html[data-skin="botanic"] .hero__grid { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  html[data-skin="botanic"] .hero__text { padding: 16px var(--gut) 0; }
+  html[data-skin="botanic"] .hero__title { margin-right: 0; }
+  html[data-skin="botanic"] .hero__art { margin: -12px 0 0; }
+  html[data-skin="botanic"] .art__frame { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent 100%); }
+  html[data-skin="botanic"] .catalog { grid-template-columns: minmax(0, 1fr); }
+  html[data-skin="botanic"] .steps { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 0; border-left: 1px solid var(--sage); margin-left: 6px; }
+  html[data-skin="botanic"] .step { padding: 0 0 32px 26px; position: relative; }
+  html[data-skin="botanic"] .step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 13px; height: 9px; border-radius: 0 100% 0 100%; background: var(--sage); }
+  html[data-skin="botanic"] .steps__path { display: none; }
+  html[data-skin="botanic"] .edge--l { display: none; }
+}
+@media (max-width: 799px) {
+  html[data-skin="botanic"] .header__bar { padding-block: 14px 0; row-gap: 2px; }
+  html[data-skin="botanic"] .header__nav { margin: 0; gap: 4px 26px; }
+  html[data-skin="botanic"] .header__nav a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 639px) {
+  html[data-skin="botanic"] { --gut: 20px; }
+  html[data-skin="botanic"] body { font-size: 16px; }
+  html[data-skin="botanic"] .hero__line { white-space: normal; }
+  html[data-skin="botanic"] .hero .btn--primary { width: 100%; justify-content: center; }
+  html[data-skin="botanic"] .shelf__list { column-gap: 14px; }
+  html[data-skin="botanic"] .shelf__list a { font-size: 21px; }
+  html[data-skin="botanic"] .card__pic { width: 72px; }
+  html[data-skin="botanic"] .contact__list > div { grid-template-columns: 1fr; }
+  html[data-skin="botanic"] .form { padding: 26px 20px; }
+  html[data-skin="botanic"] .form .btn { width: 100%; justify-content: center; }
+  html[data-skin="botanic"] .edge--r { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="botanic"] *, html[data-skin="botanic"] *::after { animation: none !important; transition: none !important; }
+}
+/* comfortable targets */
+html[data-skin="botanic"] .logo { min-height: 44px; }
+html[data-skin="botanic"] .header__nav a { padding-block: 12px; }
+html[data-skin="botanic"] .header__nav a { min-height: 44px; display: inline-flex; align-items: center; }
+html[data-skin="botanic"] .hero { overflow-x: clip; }
