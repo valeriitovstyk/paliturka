@@ -15,10 +15,10 @@ const split = (text: string, em?: string) => {
 // the painted shelf «Що ми робимо» (pictures from the client's mockups), one per painted skin
 // an item shows only when the skin has its picture (docs/ASSETS.md)
 const shelf = [
+  { href: '#papky', title: 'Папки для підшивки документації', img: 'papky' },
+  { href: '#zhurnaly', title: 'Папки для підшивки журналів', img: 'zhurnaly' },
   { href: '#dyplomni', title: 'Палітурка дипломів', img: 'dyplomy' },
-  { href: '#tserkovni', title: 'Церковні книги', img: 'tserkovni' },
   { href: '#arkhiv', title: 'Документи', img: 'dokumenty' },
-  { href: '#papky', title: 'Папки для підшивки', img: 'papky' },
 ] as const;
 const shelfFor = (folder: string) => shelf.map((x) => ({ ...x, src: asset(`illustrations/${folder}/${x.img}.webp`) })).filter((x) => x.src);
 const art = skins.map((s) => {

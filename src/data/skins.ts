@@ -22,8 +22,8 @@ export interface Skin {
   /** Розмір ілюстрації першого екрана в пікселях, якщо не 760×640. */
   size?: [number, number];
   /** Мальовані скіни з макетів клієнта: папка в public/illustrations з logo.webp і картинками для рядка
-   *  «Що ми робимо» (dyplomy, tserkovni, dokumenty, papky .webp) і підписи до них. Пункт без картинки не показується. */
-  pictures?: { folder: string; alts: Partial<Record<'dyplomy' | 'tserkovni' | 'dokumenty' | 'papky', string>> };
+   *  «Що ми робимо» (papky, zhurnaly, dyplomy, dokumenty .webp) і підписи до них. Пункт без картинки не показується. */
+  pictures?: { folder: string; alts: Partial<Record<'papky' | 'zhurnaly' | 'dyplomy' | 'dokumenty', string>> };
   /** Рядки заголовка першого екрана, якщо тема ставить їх так, як у макеті. */
   lines?: string[];
 }
@@ -50,7 +50,7 @@ export const skins: Skin[] = [
     illustration: 'illustrations/watercolor/hero.webp',
     illustrationAlt: 'Акварель: палітурня з смугастою маркізою на старій львівській вулиці, вітрина з палітурним пресом, велосипед і розгорнутий альбом з олівцем',
     size: [1031, 626],
-    pictures: { folder: 'watercolor', alts: { dyplomy: 'Бордова палітурка диплома з тризубом', dokumenty: 'Стос листів, перевʼязаних шпагатом, із сургучевою печаткою' } },
+    pictures: { folder: 'watercolor', alts: { papky: 'Папка з полотняним корінцем, етикеткою і зав’язкою, повна підшитих аркушів', zhurnaly: 'Розкрита папка на кільцях із журналами, на обкладинці акварельний Львів', dyplomy: 'Бордова палітурка диплома з тризубом', dokumenty: 'Стос листів, перевʼязаних шпагатом, із сургучевою печаткою' } },
   },
   {
     id: 'botanic', number: '08', name: 'Гербарій', short: 'Гербарій', mood: 'Ботанічна книга й засушені квіти',
@@ -62,7 +62,7 @@ export const skins: Skin[] = [
     illustration: 'illustrations/botanic/hero.webp',
     illustrationAlt: 'Зелена книжка з золотим тисненням на аркушах гербарію з маками, волошками й папороттю',
     size: [1021, 592],
-    pictures: { folder: 'botanic', alts: { dyplomy: 'Фіолетова палітурка диплома з тризубом', dokumenty: 'Листи, перевʼязані шпагатом, з лавандою і печаткою' } },
+    pictures: { folder: 'botanic', alts: { papky: 'Папка з оливковим корінцем і гілочкою лаванди, зав’язана стрічкою', zhurnaly: 'Розкрита папка на кільцях із журналами, на обкладинці польові маки', dyplomy: 'Фіолетова палітурка диплома з тризубом', dokumenty: 'Листи, перевʼязані шпагатом, з лавандою і печаткою' } },
   },
   {
     id: 'aristocrat', number: '09', name: 'Книжкова аристократія', short: 'Аристократія', mood: 'Шкіра, золото й оксамит',
@@ -74,7 +74,7 @@ export const skins: Skin[] = [
     illustration: 'illustrations/aristocrat/hero.webp',
     illustrationAlt: 'Стара бордова книжка із золотим тисненням і монограмою «П» на смарагдовому оксамиті, позаду бібліотека у світлі з високого вікна',
     size: [970, 602],
-    pictures: { folder: 'aristocrat', alts: { dyplomy: 'Бордова палітурка диплома із золотим тризубом', dokumenty: 'Стос старих листів, перевʼязаних шпагатом, із сургучевою печаткою' } },
+    pictures: { folder: 'aristocrat', alts: { papky: 'Бордова шкіряна папка із золотим тисненням, етикеткою і стрічкою', zhurnaly: 'Розкрита бордова папка на кільцях із журналами, на обкладинці Львів', dyplomy: 'Бордова палітурка диплома із золотим тризубом', dokumenty: 'Стос старих листів, перевʼязаних шпагатом, із сургучевою печаткою' } },
   },
   {
     id: 'tram', number: '01', name: 'За рогом, у Львові', short: 'Місто', mood: 'Ілюстрована міська історія',
