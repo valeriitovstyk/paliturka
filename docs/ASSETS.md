@@ -13,12 +13,7 @@
 ## «Що ми робимо»
 
 Рядок має чотири пункти: папки для підшивки документації (`papky.webp`), папки для підшивки журналів (`zhurnaly.webp`), палітурка дипломів (`dyplomy.webp`), документи (`dokumenty.webp`). Пункт без картинки не показується.
-У «Акварельному Львові», «Гербарії» й «Аристократії» всі чотири вирізані з макетів клієнта. У «Вечірній вітрині» (`evening/`) бракує двох папок:
-
-| Файл | Розмір | Промпт (у стилі макета «Вечірня вітрина», олійна мальована манера, тепле світло) |
-|---|---|---|
-| `evening/papky.webp` | 660×386 | A sturdy hardcover binder folder for filing documents: burgundy cloth spine, a paper label on the cover, sheets inside, tied with a cream ribbon. |
-| `evening/zhurnaly.webp` | 660×386 | An open ring binder holding several magazines, the top one with a painted Lviv view on its cover. |
+У «Акварельному Львові», «Гербарії» й «Аристократії» всі чотири вирізані з макетів клієнта. У «Вечірній вітрині» дві папки взято з макета «Аристократії» й висвітлено під її пергаментний фон; за бажання їх можна замінити картинками в олійній манері «Вечірньої вітрини» (660×386, `evening/papky.webp` і `evening/zhurnaly.webp`).
 
 ## Акварельний Львів (`public/illustrations/watercolor/`)
 
